@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PERISUR — Blue Rojo · Creatividad</title>
+<style>
+  :root{
+    --azul:#1B3BFF; --rojo:#FF2222; --negro:#07070c; --hueso:#f2ede4;
+    --cond:"Arial Narrow", HelveticaNeue-CondensedBold, "Helvetica Neue", Arial, sans-serif;
+    --mono:"SF Mono", Menlo, monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%;background:var(--negro);color:var(--hueso);font-family:var(--cond);overflow:hidden}
+  .slide{position:absolute;inset:0;display:none;overflow:hidden}
+  .slide.on{display:block}
+  video{object-fit:cover;width:100%;height:100%;display:block}
+  .tint-azul video{filter:grayscale(1) sepia(1) hue-rotate(195deg) saturate(4.5) brightness(.85) contrast(1.15)}
+  .tint-rojo video{filter:grayscale(1) sepia(1) hue-rotate(-35deg) saturate(5) brightness(.8) contrast(1.2)}
+  .grain::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.14;
+    background-image:repeating-linear-gradient(0deg,transparent 0 2px,rgba(255,255,255,.06) 2px 3px);}
+  .label{font-family:var(--mono);font-size:clamp(10px,1.1vw,14px);letter-spacing:.22em;text-transform:uppercase;opacity:.75}
+  h1,h2{font-weight:bold;text-transform:uppercase;line-height:.88;letter-spacing:-.01em}
+  .huge{font-size:clamp(60px,14vw,220px)}
+  .big{font-size:clamp(40px,7vw,110px)}
+  .body{font-family:var(--cond);font-size:clamp(16px,1.6vw,22px);line-height:1.45;letter-spacing:.01em}
+  .split{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr}
+  .cell{position:relative;overflow:hidden}
+  .veil{position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,7,12,.82),rgba(7,7,12,.25))}
+  .center{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;z-index:3}
+  .pad{padding:6vh 6vw}
+  .rule{width:3em;height:4px;background:var(--rojo);margin:2.2vh 0}
+  .foot{position:absolute;bottom:3.2vh;left:0;right:0;display:flex;justify-content:space-between;padding:0 4vw;z-index:5}
+  .counter{position:fixed;bottom:3.2vh;right:4vw;z-index:9}
+  .kbd{position:fixed;bottom:3.2vh;left:4vw;z-index:9;opacity:.5}
+  .azul{color:var(--azul)} .rojo{color:var(--rojo)}
+  .frame43{aspect-ratio:4/3;width:min(44vw,58vh);position:relative;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6);outline:1px solid rgba(242,237,228,.15)}
+  .cols{position:absolute;inset:0;display:grid;grid-template-columns:1.05fr .95fr;z-index:3}
+  .txtcol{display:flex;flex-direction:column;justify-content:center;padding:8vh 5vw}
+  .vidcol{display:flex;align-items:center;justify-content:center;padding:6vh 4vw}
+  .blocks{display:grid;gap:2.4vh;margin-top:3.5vh}
+  .blk{display:grid;grid-template-columns:auto 1fr;gap:1.6vw;align-items:baseline;border-top:1px solid rgba(242,237,228,.18);padding-top:1.6vh}
+  .blk b{font-size:clamp(24px,2.6vw,36px);text-transform:uppercase;letter-spacing:.02em}
+  .num{font-family:var(--mono);color:var(--rojo);font-size:clamp(16px,1.8vw,22px)}
+  .blk:nth-child(odd) .num{color:var(--azul)}
+  .blk p{opacity:.92;font-size:clamp(15px,1.5vw,20px);line-height:1.38}
+  ul.clean{list-style:none} ul.clean li{border-top:1px solid rgba(242,237,228,.18);padding:1.4vh 0}
+  .tagline{font-family:var(--mono);letter-spacing:.28em;text-transform:uppercase;font-size:clamp(10px,1.1vw,14px)}
+  .stroke{-webkit-text-fill-color:transparent;color:transparent}
+  .stroke-rojo{-webkit-text-stroke:2.5px var(--rojo)}
+  .stroke-azul{-webkit-text-stroke:2.5px var(--azul)}
+  .stroke-hueso{-webkit-text-stroke:3px var(--hueso)}
+</style>
+</head>
+<body>
+
+<!-- 1 · PORTADA -->
+<section class="slide grain on">
+  <div class="split">
+    <div class="cell tint-azul"><video src="assets/c_fichas.mp4" muted loop playsinline autoplay></video></div>
+    <div class="cell tint-rojo"><video src="assets/c_rescate.mp4" muted loop playsinline autoplay></video></div>
+  </div>
+  <div class="veil"></div>
+  <div class="center">
+    <div class="label" style="font-size:clamp(40px,4.3vw,56px);opacity:1"><span class="rojo">BLUE</span> <span class="azul">ROJO</span></div>
+    <h1 class="huge">PERISUR</h1>
+    <div class="rule"></div>
+  </div>
+</section>
+
+<!-- 2 · CONCEPTO -->
+<section class="slide grain">
+  <div class="cols">
+    <div class="txtcol">
+      <div class="label rojo">01 — Concepto</div>
+      <h2 class="big">La memoria<br>como collage</h2>
+      <div class="rule"></div>
+      <p class="body">El video entreteje la memoria colectiva mexicana — el 68, el 85, los desaparecidos, las protestas — con la memoria íntima del artista que creció en la Ciudad de México.<br><br>
+      Las imágenes del país y las imágenes de una vida vienen del mismo lugar: la tele encendida, el noticiero, el álbum familiar, la cámara casera. El collage no distingue entre lo histórico y lo personal — la tragedia nacional y el cumpleaños infantil conviven en la misma textura, en el mismo 4:3.<br><br>
+      <b>País y biografía como el mismo archivo.</b></p>
+    </div>
+    <div class="vidcol"><div class="frame43"><video src="assets/c_estadio.mp4" muted loop playsinline></video></div></div>
+  </div>
+</section>
+
+<!-- 4 · ESTRUCTURA -->
+<section class="slide grain">
+  <div class="cols" style="grid-template-columns:1.6fr 1fr">
+    <div class="txtcol" style="padding:6vh 4vw 6vh 6vw">
+      <div class="label rojo">02 — Estructura</div>
+      <div class="blocks">
+        <div class="blk"><span class="num">I</span><div><b>La carrera</b><p>«Empiezo a correr como los coches.» Ciudad en movimiento; Blue Rojo, en Super 8. Color.</p></div></div>
+        <div class="blk"><span class="num">II</span><div><b>Perisur</b><p>Los diablitos, la plaza como templo nostálgico: comerciales viejos, reinas de belleza, la época dorada del cine mexicano. Videos de Blue de niño.</p></div></div>
+        <div class="blk"><span class="num">III</span><div><b>El temblor</b><p>«Ponte atento que va a temblar.» El 85: rescates, escombros. El 68: Tlatelolco, protestas. El 94: Colosio, EZLN. Videos de Blue en Super 8 por la ciudad.</p></div></div>
+        <div class="blk"><span class="num">IV</span><div><b>El presente</b><p>Los chemos, madres de desaparecidos, protestas. Lo moderno mezclado con lo viejo: mismo país.</p></div></div>
+        <div class="blk"><span class="num">V</span><div><b>Cierre</b><p>«Todo se va a terminar» — no como amenaza: como alivio. Cierre limpio, el artista en un coche con la bandera de México.</p></div></div>
+      </div>
+    </div>
+    <div class="cell tint-rojo"><video src="assets/c_moto.mp4" muted loop playsinline></video></div>
+  </div>
+</section>
+
+<!-- 5 · LENGUAJE -->
+<section class="slide grain">
+  <div class="split">
+    <div class="cell"><video src="assets/c_zocalo.mp4" muted loop playsinline></video></div>
+    <div class="cell"><video src="assets/c_moto.mp4" muted loop playsinline></video></div>
+  </div>
+  <div class="veil" style="background:linear-gradient(0deg,rgba(7,7,12,.92) 25%,rgba(7,7,12,.35))"></div>
+  <div class="center" style="justify-content:flex-end;padding-bottom:10vh">
+    <div class="label">03 — Lenguaje visual</div>
+    <h2 class="big">4:3 · Archivo + Super 8</h2>
+    <p class="body" style="max-width:64ch;margin-top:2vh;text-align:center">El archivo manda el formato; el material nuevo se somete a él. Color y B&N por bloque emocional. El corte respira con la canción: flotante en los versos, percusivo en los quiebres.<br>
+    <b>Split-screen como recurso puntual: dos Méxicos dialogando en el mismo cuadro.</b><br>
+    El truco central: Blue Rojo <em>dentro</em> del archivo — su cara en una tele vieja, su foto de niño entre las fichas.</p>
+  </div>
+</section>
+
+<!-- 6 · BLUE ROJO EN CÁMARA -->
+<section class="slide grain">
+  <div class="cols">
+    <div class="vidcol"><div class="frame43 tint-rojo"><video src="assets/c_reina.mp4" muted loop playsinline></video></div></div>
+    <div class="txtcol">
+      <div class="label azul">04 — Blue Rojo en cámara</div>
+      <h2 class="big">Nadar dentro<br>del archivo</h2>
+      <div class="rule"></div>
+      <p class="body">Material nuevo en Super 8 — cantando, caminando por Perisur, retrato en interior — intercortado con el collage.<br><br>
+      Más su archivo familiar: fotos y videos de él de niño, pedidos directamente al artista.<br><br>
+      Primer video del proyecto: su identidad visual se construye aquí, junto con él.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · EL ARCHIVO -->
+<section class="slide grain">
+  <div class="cols">
+    <div class="txtcol">
+      <div class="label rojo">05 — El archivo · estrategia realista</div>
+      <h2 class="big">De dónde<br>sale todo</h2>
+      <ul class="clean body" style="margin-top:3vh">
+        <li><b>AGN</b> — fondos del 68 digitalizados, consulta pública.</li>
+        <li><b>Filmoteca UNAM</b> — acceso por solicitud cultural.</li>
+        <li><b>Dominio público</b> — archive.org, Prelinger, noticieros históricos.</li>
+        <li><b>Museo de Memoria y Tolerancia</b> — carta de solicitud como proyecto artístico sin fines de lucro.</li>
+        <li><b>Archivo familiar</b> — gratis, y el corazón del video.</li>
+      </ul>
+    </div>
+    <div class="vidcol"><div class="frame43"><video src="assets/c_fichas.mp4" muted loop playsinline></video></div></div>
+  </div>
+</section>
+
+<!-- 8 · REFERENCIAS -->
+<section class="slide grain">
+  <div class="split">
+    <div class="cell"><video src="assets/c_blake.mp4" muted loop playsinline></video>
+      <div style="position:absolute;bottom:4vh;left:3vw;z-index:4"><div class="label">James Blake — dir. Frank Lebon</div>
+      <p class="body" style="max-width:38ch;margin-top:1vh">La ternura de lo cotidiano: viñetas de gente real, calidez de home-movie. El tono de <b>Perisur</b> y <b>El Mar</b>.</p></div>
+      <div class="veil" style="background:linear-gradient(0deg,rgba(7,7,12,.9) 18%,transparent 55%)"></div></div>
+    <div class="cell"><video src="assets/c_rocky.mp4" muted loop playsinline></video>
+      <div style="position:absolute;bottom:4vh;left:3vw;z-index:4"><div class="label">A$AP Rocky — dir. Dexter Navy</div>
+      <p class="body" style="max-width:38ch;margin-top:1vh">El músculo: 16mm con grano, split-screens, corte percusivo. La energía de <b>La Carrera</b> y <b>El Temblor</b>.</p></div>
+      <div class="veil" style="background:linear-gradient(0deg,rgba(7,7,12,.9) 18%,transparent 55%)"></div></div>
+  </div>
+  <div class="foot label" style="top:4vh;bottom:auto"><span>06 — Referencias</span></div>
+</section>
+
+<!-- 9 · PRODUCCIÓN -->
+<section class="slide grain">
+  <div class="center pad">
+    <div class="label azul">07 — Producción</div>
+    <h2 class="big" style="margin:2vh 0">Dos rollos y una canción</h2>
+    <div class="body" style="max-width:58ch">
+      <p style="margin:2vh 0"><b>Equipo</b> — Tomás (dirección y edición) · Hugo (fotografía, presta cámara) · Blue Rojo.</p>
+      <p style="margin:2vh 0"><b>Gasto real</b> — dos rollos de Super 8 + proceso y escaneo. Todo lo demás es trabajo y archivo.</p>
+      <p style="margin:2vh 0"><b>Rodaje</b> — 1–2 días: Perisur (guerrilla), calle y periférico, retrato en interior.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · CIERRE -->
+<section class="slide grain">
+  <div class="split">
+    <div class="cell tint-azul"><video src="assets/c_reina.mp4" muted loop playsinline></video></div>
+    <div class="cell tint-rojo"><video src="assets/c_zocalo.mp4" muted loop playsinline></video></div>
+  </div>
+  <div class="veil" style="background:rgba(7,7,12,.78)"></div>
+  <div class="center">
+    <h1 class="big" style="margin:2vh 0"><span class="rojo">BLUE</span> <span class="azul">ROJO</span></h1>
+    <div class="big" style="font-weight:bold;text-transform:uppercase;letter-spacing:-.01em;line-height:.88">PERISUR</div>
+    <div class="label" style="margin-top:3vh">Tomás Fernández Vértiz · tomfdzv.com · CDMX 2026</div>
+  </div>
+</section>
+
+<div class="counter label">1 / 10</div>
+<div class="kbd label">← → navegar · F pantalla completa</div>
+
+<script>
+  const slides=[...document.querySelectorAll('.slide')];let i=0;
+  function show(n){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach((s,k)=>{
+      s.classList.toggle('on',k===i);
+      s.querySelectorAll('video').forEach(v=>{ if(k===i){v.play().catch(()=>{});} else v.pause(); });
+    });
+    document.querySelector('.counter').textContent=(i+1)+' / '+slides.length;
+  }
+  addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown')show(i+1);
+    if(e.key==='ArrowLeft'||e.key==='PageUp')show(i-1);
+    if(e.key.toLowerCase()==='f'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}
+  });
+  addEventListener('click',e=>{ show(e.clientX>innerWidth/2? i+1 : i-1); });
+  show(0);
+</script>
+</body>
+</html>
